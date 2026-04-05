@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Physical Inventory (Operations > Physical Inventory) -->
+    <!-- This view HAS a <header>, so we insert inside it -->
+    <record id="view_stock_quant_tree_inventory_editable_inherit" model="ir.ui.view">
+        <field name="name">stock.quant.inventory.tree.inherit</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_export_tesis" string="Export Tesis (Excel)" type="object" class="btn-primary" display="always"/>
+                <button name="%(custom_inventory_report.action_report_inventory_tesis)d" string="Export Tesis (PDF)" type="action" class="btn-secondary" display="always"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. Stock Reporting (Reporting > Stock) -->
+    <!-- This view does NOT have a <header>, so we must create one inside <list> -->
+    <record id="view_stock_quant_tree_report_inherit" model="ir.ui.view">
+        <field name="name">stock.quant.report.tree.inherit</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="action_export_tesis" string="Export Tesis (Excel)" type="object" class="btn-primary" display="always"/>
+                    <button name="%(custom_inventory_report.action_report_inventory_tesis)d" string="Export Tesis (PDF)" type="action" class="btn-secondary" display="always"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

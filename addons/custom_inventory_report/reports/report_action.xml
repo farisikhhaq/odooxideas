@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_inventory_tesis" model="ir.actions.report">
+        <field name="name">Cetak Laporan Tesis (PDF)</field>
+        <field name="model">stock.quant</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_inventory_report.report_inventory_template</field>
+        <field name="report_file">custom_inventory_report.report_inventory_template</field>
+        <field name="print_report_name">'Laporan_Stok_%s' % (object.product_id.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_quant"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

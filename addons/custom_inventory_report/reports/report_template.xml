@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_inventory_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <h2 class="text-center">LAPORAN INVENTARIS TESIS</h2>
+                        <div class="row mt32 mb32">
+                            <div class="col-6">
+                                <strong>Produk:</strong> <span t-field="o.product_id.name"/><br/>
+                                <strong>Lokasi:</strong> <span t-field="o.location_id.display_name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Tanggal Cetak:</strong> <span t-esc="context_today().strftime('%Y-%m-%d')"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Kategori</th>
+                                    <th class="text-right">Stok Tersedia</th>
+                                    <th class="text-right">Satuan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-field="o.product_id.categ_id.name"/></td>
+                                    <td class="text-right"><span t-field="o.inventory_quantity_auto_apply"/></td>
+                                    <td class="text-right"><span t-field="o.product_uom_id.name"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="mt64">
+                            <p>Dicetak secara sistematis untuk keperluan riset CRISP-DM.</p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
