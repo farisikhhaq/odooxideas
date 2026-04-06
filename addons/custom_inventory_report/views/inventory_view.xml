@@ -9,7 +9,7 @@
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button name="action_export_tesis" string="Export Tesis (Excel)" type="object" class="btn-primary" display="always"/>
-                <button name="%(custom_inventory_report.action_report_inventory_tesis)d" string="Export Tesis (PDF)" type="action" class="btn-secondary" display="always"/>
+                <button name="action_export_pdf" string="Export Tesis (PDF)" type="object" class="btn-secondary" display="always"/>
             </xpath>
         </field>
     </record>
@@ -24,7 +24,7 @@
             <xpath expr="//list" position="inside">
                 <header>
                     <button name="action_export_tesis" string="Export Tesis (Excel)" type="object" class="btn-primary" display="always"/>
-                    <button name="%(custom_inventory_report.action_report_inventory_tesis)d" string="Export Tesis (PDF)" type="action" class="btn-secondary" display="always"/>
+                    <button name="action_export_pdf" string="Export Tesis (PDF)" type="object" class="btn-secondary" display="always"/>
                 </header>
             </xpath>
         </field>
