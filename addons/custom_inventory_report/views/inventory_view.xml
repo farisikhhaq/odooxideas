@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- 1. Physical Inventory (Operations > Physical Inventory) -->
-    <!-- This view HAS a <header>, so we insert inside it -->
+    <!-- 1. Inventaris Fisik (Operasi > Inventaris Fisik) -->
+    <!-- Tampilan ini sudah memiliki <header>, jadi kita masukkan ke dalamnya -->
     <record id="view_stock_quant_tree_inventory_editable_inherit" model="ir.ui.view">
         <field name="name">stock.quant.inventory.tree.inherit</field>
         <field name="model">stock.quant</field>
         <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_export_tesis" string="Export Tesis (Excel)" type="object" class="btn-primary" display="always"/>
-                <button name="action_export_pdf" string="Export Tesis (PDF)" type="object" class="btn-secondary" display="always"/>
+                <button name="action_export_tesis" string="Cetak Laporan (Excel)" type="object" class="btn-primary" display="always"/>
+                <button name="action_export_pdf" string="Cetak Laporan (PDF)" type="object" class="btn-secondary" display="always"/>
             </xpath>
         </field>
     </record>
 
-    <!-- 2. Stock Reporting (Reporting > Stock) -->
-    <!-- This view does NOT have a <header>, so we must create one inside <list> -->
+    <!-- 2. Pelaporan Stok (Pelaporan > Stok) -->
+    <!-- Tampilan ini TIDAK memiliki <header>, jadi kita harus membuatnya di dalam <list> -->
     <record id="view_stock_quant_tree_report_inherit" model="ir.ui.view">
         <field name="name">stock.quant.report.tree.inherit</field>
         <field name="model">stock.quant</field>
@@ -23,8 +23,8 @@
         <field name="arch" type="xml">
             <xpath expr="//list" position="inside">
                 <header>
-                    <button name="action_export_tesis" string="Export Tesis (Excel)" type="object" class="btn-primary" display="always"/>
-                    <button name="action_export_pdf" string="Export Tesis (PDF)" type="object" class="btn-secondary" display="always"/>
+                    <button name="action_export_tesis" string="Cetak Laporan (Excel)" type="object" class="btn-primary" display="always"/>
+                    <button name="action_export_pdf" string="Cetak Laporan (PDF)" type="object" class="btn-secondary" display="always"/>
                 </header>
             </xpath>
         </field>

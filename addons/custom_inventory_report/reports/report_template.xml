@@ -5,31 +5,30 @@
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout">
                     <div class="page">
-                        <div class="oe_structure"/>
-
+                        <div class="oe_structure" />
                         <!-- Title -->
-                        <h2 class="text-center" style="color: #2E86C1; margin-bottom: 20px;">
-                            LAPORAN INVENTARIS TESIS
-                        </h2>
-
+                        <h2 class="text-center" style="color: #2E86C1; margin-bottom: 20px;">LAPORAN INVENTARIS</h2>
                         <!-- Info Section -->
                         <div class="row mb-4">
                             <div class="col-6">
-                                <strong>Produk:</strong> <span t-esc="o.product_id.display_name"/>
+                                <strong>Produk:</strong>
+                                <span t-esc="o.product_id.display_name" />
                             </div>
                             <div class="col-6">
-                                <strong>Lokasi:</strong> <span t-esc="o.location_id.display_name"/>
+                                <strong>Lokasi:</strong>
+                                <span t-esc="o.location_id.display_name" />
                             </div>
                         </div>
                         <div class="row mb-4">
                             <div class="col-6">
-                                <strong>Kategori:</strong> <span t-esc="o.product_id.categ_id.name"/>
+                                <strong>Kategori:</strong>
+                                <span t-esc="o.product_id.categ_id.name" />
                             </div>
                             <div class="col-6">
-                                <strong>Tanggal Cetak:</strong> <span t-esc="time.strftime('%d-%m-%Y')"/>
+                                <strong>Tanggal Cetak:</strong>
+                                <span t-esc="time.strftime('%d-%m-%Y')" />
                             </div>
                         </div>
-
                         <!-- Data Table -->
                         <table class="table table-bordered table-sm" style="margin-top: 20px;">
                             <thead style="background-color: #2E86C1; color: white;">
@@ -44,23 +43,30 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><span t-esc="o.product_id.display_name"/></td>
-                                    <td><span t-esc="o.product_id.categ_id.name"/></td>
-                                    <td><span t-esc="o.location_id.display_name"/></td>
-                                    <td style="text-align: right;">
-                                        <span t-esc="'%.2f' % o.quantity"/>
+                                    <td>
+                                        <span t-esc="o.product_id.display_name" />
                                     </td>
-                                    <td><span t-esc="o.product_uom_id.name"/></td>
-                                    <td><span t-esc="o.lot_id.name or '-'"/></td>
+                                    <td>
+                                        <span t-esc="o.product_id.categ_id.name" />
+                                    </td>
+                                    <td>
+                                        <span t-esc="o.location_id.display_name" />
+                                    </td>
+                                    <td style="text-align: right;">
+                                        <span t-esc="'%.2f' % o.quantity" />
+                                    </td>
+                                    <td>
+                                        <span t-esc="o.product_uom_id.name" />
+                                    </td>
+                                    <td>
+                                        <span t-esc="o.lot_id.name or '-'" />
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
-
                         <!-- Footer Note -->
                         <div style="margin-top: 40px; border-top: 1px solid #ccc; padding-top: 10px;">
-                            <p style="font-size: 10px; color: #666;">
-                                Dicetak secara sistematis untuk keperluan riset CRISP-DM.
-                            </p>
+                            <p style="font-size: 10px; color: #666;">Dicetak secara sistematis untuk keperluan riset odoo Developer X Ideas.</p>
                         </div>
                     </div>
                 </t>

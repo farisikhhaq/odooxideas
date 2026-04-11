@@ -7,18 +7,18 @@ class StockQuant(models.Model):
     _inherit = 'stock.quant'
 
     def action_export_tesis(self):
-        """Export inventory data to Excel file and download it."""
+        """Ekspor data inventaris ke file Excel dan unduh filenya."""
         import xlsxwriter
 
-        # Get all stock quants with positive quantity
+        # Ambil semua data stock quant dengan kuantitas lebih dari 0
         quants = self.search([('quantity', '>', 0)])
 
-        # Create Excel file in memory
+        # Buat file Excel di dalam memori
         output = io.BytesIO()
         workbook = xlsxwriter.Workbook(output, {'in_memory': True})
         worksheet = workbook.add_worksheet('Laporan Inventaris')
 
-        # ===== STYLES =====
+        # ===== GAYA (STYLES) =====
         title_format = workbook.add_format({
             'bold': True, 'font_size': 16, 'align': 'center',
             'valign': 'vcenter', 'font_color': '#FFFFFF',
@@ -41,7 +41,7 @@ class StockQuant(models.Model):
             'num_format': 'yyyy-mm-dd', 'align': 'center',
         })
 
-        # ===== COLUMN WIDTHS =====
+        # ===== LEBAR KOLOM =====
         worksheet.set_column('A:A', 5)   # No
         worksheet.set_column('B:B', 30)  # Produk
         worksheet.set_column('C:C', 20)  # Kategori
@@ -50,8 +50,8 @@ class StockQuant(models.Model):
         worksheet.set_column('F:F', 12)  # Satuan
         worksheet.set_column('G:G', 15)  # Lot/Serial
 
-        # ===== TITLE =====
-        worksheet.merge_range('A1:G1', 'LAPORAN INVENTARIS TESIS', title_format)
+        # ===== JUDUL =====
+        worksheet.merge_range('A1:G1', 'LAPORAN INVENTARIS', title_format)
         worksheet.set_row(0, 35)
 
         # ===== Sub header =====
@@ -93,7 +93,7 @@ class StockQuant(models.Model):
         workbook.close()
         output.seek(0)
 
-        # Save as attachment and return download action
+        # Simpan sebagai lampiran dan kembalikan aksi unduhan
         file_data = base64.b64encode(output.read())
         filename = f'Laporan_Inventaris_{fields.Date.today()}.xlsx'
 
@@ -112,8 +112,8 @@ class StockQuant(models.Model):
         }
 
     def action_export_pdf(self):
-        """Export inventory data to PDF with all stock quant records."""
-        # Get all quants with positive stock
+        """Ekspor data inventaris ke PDF dengan semua data stock quant."""
+        # Ambil semua quant dengan stok positif
         quants = self.search([('quantity', '>', 0)])
         if not quants:
             return {
